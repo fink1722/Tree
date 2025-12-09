@@ -44,6 +44,19 @@ class Tree:
     def somaFolhas(self):
         if self.raiz != None:
             return self.raiz.somaFolhas()
+    def altura(self):
+        if self.raiz != None:
+            return self.raiz.altura()
+
+    def h(self,valor):
+        if self.raiz != None:
+            return self.raiz.h(valor)
+
+    def quant(self, valor):
+        if self.raiz != None:
+            return self.raiz.quant(valor)
+
+
 
 
 class No:
@@ -78,6 +91,8 @@ class No:
                 return False
             else:
                 return self.dir.busca(valor)
+
+    
 
       
     def inOrdem(self):
@@ -153,7 +168,40 @@ class No:
         if self.dir != None:
             total += self.dir.somaFolhas()
         return total
-            
+
+    def altura(self):
+        hesq=hdir=-1
+        if self.esq!=None:
+            hesq=self.esq.altura()
+        if self.dir!=None:
+            hdir=self.dir.altura()
+        return 1 + max(hesq, hdir)
+
+    def h(self, valor):
+        if valor == self.info:
+            return self.altura()
+        elif valor < self.info:
+            if self.esq == None:
+                return False
+            else:
+                return self.esq.h(valor)
+        else:
+            if self.dir == None:
+                return False
+            else:
+                return self.dir.h(valor)
+
+    def quant(self,valor):
+        total = 0
+        if self.info == valor:
+            total = 1
+        if self.esq != None:
+            total += self.esq.quant(valor)
+        if self.dir != None:
+            total += self.dir.quant(valor)
+        return total
+
+
 
 t = Tree()
 t.insere(4)
@@ -186,7 +234,12 @@ t.printFolhas()
 
 print("    -printFolhas")
 
-
+print("\n")
+print("    -soma arvore")
 print(t.soma())
-
+print("    -soma folhas")
 print(t.somaFolhas())
+print("    -altura da arvore")
+print(t.altura())
+print(t.h(2))
+print(t.quant(4))
