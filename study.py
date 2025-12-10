@@ -56,7 +56,18 @@ class Tree:
         if self.raiz != None:
             return self.raiz.quant(valor)
 
+    def maisdir(self):
+        if self.raiz != None:
+            return self.raiz.maisdir()
 
+    def maisesq(self):
+        if self.raiz != None:
+            return self.raiz.maisesq()
+
+    def printCaminho(self, valor):
+        if self.raiz != None:
+            return self.raiz.printCaminho(valor)
+        
 
 
 class No:
@@ -201,8 +212,35 @@ class No:
             total += self.dir.quant(valor)
         return total
 
+    def maisdir(self):
+        if self.dir!=None:
+            return self.dir.maisdir()+ self.info
+        else:
+            return self.info
 
+    def maisesq(self):
+        if self.esq!=None:
+            return self.esq.maisesq()
+        else:
+            return self.info
 
+    def printCaminho(self, valor):
+        if valor == self.info:
+            print(self.info, end=" ")
+            return True
+        elif valor < self.info:
+            if self.esq == None:
+                return False
+            else:
+                print(self.info, end=" ")
+                return self.esq.printCaminho(valor)
+        else:
+            if self.dir == None:
+                return False
+            else:
+                print(self.info, end=" ")
+                return self.dir.printCaminho(valor)
+        
 t = Tree()
 t.insere(4)
 t.insere(2)
@@ -243,3 +281,12 @@ print("    -altura da arvore")
 print(t.altura())
 print(t.h(2))
 print(t.quant(4))
+print("\n ")
+print(t.maisdir())
+print("\n")
+print(t.maisesq())
+print("\n print caminho")
+t.printCaminho(3)
+
+
+    
